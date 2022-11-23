@@ -6,29 +6,33 @@ The ones that satisfy the following conditions:
 
 # Who can publish?
 
-People who can push on the master branch, as stated in the [_Protected Branches_](https://gitlab.com/fabernovel/heart/-/settings/repository) settings of the repository.
+People who can write on the repository.
 
 # What are the operations made during a publication?
 
-1. Update the changelogs (`CHANGELOG.md`, `CHANGELOG.json`)
-2. Update the packages version number
-3. Publish the packages to NPM
+1. Create a release branch (name format: `release/<workflow_id>`)
+2. Bump packages version number
+3. Update the changelog of each package
+4. Publish the packages to npmjs.com
+5. Create a Git tag for each package
+6. Merge the release branch into `master`
 
 # How to publish new packages version?
 
-Because the publishing operation has important consequences (mainly because you cannot rollback it), several steps are deliberately manual.
+The publication of packages is a manual operation.
+There are two main reasons behind this choice:
+- there is no strong, automated mechanisms to ensure bug minimization at the moment
+- published packages cannot be rollback
 
-1. [Create a new pipeline for the `master` branch](https://gitlab.com/fabernovel/heart/pipelines/new)
-2. Define 2 environments variables:
+To do a publication (simulated or real), choose the [🚀 Publish packages workflow from the Actions tabs of the repository](https://github.com/faberNovel/heart/actions/workflows/publish.yaml), then click on the _Run workflow_ button on the right to open the following window:
 
-    * `VERSION_POLICY`, which indicates the version increment strategy you want to use. The list of strategies is located in `common/config/rush/version-policies.json`
-    * `PUBLISH`, which indicates if you want to simulate or do the publication
+![image](https://user-images.githubusercontent.com/1890804/203643322-9b3e93e8-4f61-4043-9027-106b7d8ac653.png)
 
-    Variable | Value | Explanation
-    --- | --- | ---
-    `VERSION_POLICY` | `individualVersion` | Increments every package version number according to their own minor or patch increment (depends of the type of changes made to each package)
-    `VERSION_POLICY` | `lockStepVersion` | Increments every package version number to the same major version. Only used for major releases.
-    `PUBLISH` | `0` | Simulate a publication. Displays in the job log the commands that will be executed during a real publication
-    `PUBLISH` | `1` | Publish to NPM
-3. Run the pipeline
-4. Click on the _Play_ button of the _Publish to NPM_ job, once the _Deploy_ stage becomes available. 
+From there, you can choose:
+- The branch: `master` will always be used, whatever you choose. This avoid publishing packages from work branches.
+- The publication mode, which indicates if you want to simulate or do the publication
+- The version policy to use, which indicates the version increment strategy you want to use. The list of strategies is located in `common/config/rush/version-policies.json`:
+  - `individualVersion`: increments every package version number according to their own minor or patch increment (depends of the type of changes made to each package)
+  - `lockStepVersion`: increments every package version number to the same major version. Only used for major releases.
+
+You now have every information to start publishing packages; you just need to click on the _Run workflow_ button and voilà 🚀  
