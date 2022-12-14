@@ -1,1 +1,1 @@
-## [Publication to NPM](publication-to-npm)
+## [Publication to NPM](#publication-to-npm)
