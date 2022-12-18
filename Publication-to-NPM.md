@@ -8,15 +8,6 @@ The ones that satisfy the following conditions:
 
 People who can write on the repository.
 
-# What are the operations made during a publication?
-
-1. Create a release branch (name format: `release/<workflow_id>`)
-2. Bump packages version number
-3. Update the changelog of each package
-4. Publish the packages to npmjs.com
-5. Create a Git tag for each package
-6. Merge the release branch into `master`
-
 # How to publish new packages version?
 
 The publication of packages is a manual operation.
@@ -34,5 +25,14 @@ From there, you can choose:
 - The version policy to use, which indicates the version increment strategy you want to use. The list of strategies is located in `common/config/rush/version-policies.json`:
   - `individualVersion`: increments every package version number according to their own minor or patch increment (depends of the type of changes made to each package)
   - `lockStepVersion`: increments every package version number to the same major version. Only used for major releases.
+
+# What are the operations made during a publication?
+
+1. Create a release branch (name format: `release/<workflow_id>`)
+2. Bump packages version number
+3. Update the changelog of each package
+4. Publish the packages to npmjs.com
+5. Create a Git tag for each package
+6. Merge the release branch into `master`
 
 You now have every information to start publishing packages; you just need to click on the _Run workflow_ button and voilà 🚀  
