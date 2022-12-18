@@ -8,7 +8,7 @@ The ones that satisfy the following conditions:
 
 People who can write on the repository.
 
-# How to publish new packages version?
+# How to publish?
 
 The publication of packages is a manual operation.
 There are two main reasons behind this choice:
