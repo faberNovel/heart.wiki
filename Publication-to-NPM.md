@@ -24,7 +24,7 @@ From there, you can choose:
 - The publication mode, which indicates if you want to simulate or do the publication
 - The version policy to use, which indicates the version increment strategy you want to use. The list of strategies is located in `common/config/rush/version-policies.json`:
   - `individualVersion`: increments every package version number according to their own minor or patch increment (depends of the type of changes made to each package)
-  - `lockStepVersion`: increments every package version number to the same major version. Only used for major releases.
+  - `nextMajor`: increments every package version number to the same major version. Only used for major releases.
 
 # What are the operations made during a publication?
 
